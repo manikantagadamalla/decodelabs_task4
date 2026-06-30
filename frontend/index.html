@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Intern Tracker · DecodeLabs</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">DL</span>
+      <div>
+        <h1>Intern Tracker</h1>
+        <p class="subtitle">Project 4 — Frontend &amp; Backend Integration</p>
+      </div>
+    </div>
+    <div class="status" id="connectionStatus">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">Checking server…</span>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- Form: POST /api/interns -->
+    <section class="panel form-panel">
+      <h2>Register an intern</h2>
+      <p class="hint">Sends a <code>POST /api/interns</code> request to the backend.</p>
+      <form id="internForm">
+        <label>
+          Name
+          <input type="text" id="name" placeholder="e.g. Priya Nair" required />
+        </label>
+        <label>
+          Role
+          <input type="text" id="role" placeholder="e.g. Frontend Intern" required />
+        </label>
+        <label>
+          Email
+          <input type="email" id="email" placeholder="e.g. priya@decodelabs.tech" required />
+        </label>
+        <button type="submit" id="submitBtn">Add intern</button>
+      </form>
+      <div id="formMessage" class="message" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Data: GET /api/interns -->
+    <section class="panel list-panel">
+      <div class="panel-header">
+        <h2>Current interns</h2>
+        <button id="refreshBtn" class="ghost-btn">Refresh</button>
+      </div>
+
+      <div id="loadingState" class="loading hidden">
+        <div class="spinner"></div>
+        <span>Fetching data from the backend…</span>
+      </div>
+
+      <div id="errorState" class="error-box hidden">
+        <strong>Something went wrong.</strong>
+        <span id="errorDetail"></span>
+        <button id="retryBtn">Retry</button>
+      </div>
+
+      <div id="emptyState" class="empty-box hidden">
+        No interns yet — add one using the form.
+      </div>
+
+      <ul id="internList" class="intern-list"></ul>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <span>Backend: <code id="apiBaseDisplay">http://localhost:4000</code></span>
+    <span>Built for the DecodeLabs Full Stack Industrial Training Kit</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
